@@ -15,6 +15,9 @@ export const metadata: Metadata = {
 };
 
 const featuredIds = [
+  "backstage-37198",
+  "conductor-1894",
+  "traceroot-3601",
   "conductor-1785",
   "draco-13",
   "traceroot-cli-236",
@@ -24,9 +27,11 @@ const featuredIds = [
 ];
 
 const metricLabels = [
+  ["total", "Verified external PRs"],
   ["merged", "Upstream PRs merged"],
-  ["repositories", "Upstream repositories"],
   ["open", "Open upstream PRs"],
+  ["repositories", "Upstream repositories"],
+  ["additions", "Lines added across verified PRs"],
   ["approved", "Approved · awaiting merge"],
 ] as const;
 
@@ -125,12 +130,12 @@ export default function ContributionsPage() {
             developer tooling across open-source projects.
           </p>
           <p className="mt-3 text-[11px] leading-5 text-[#858585]">
-            Latest upstream status check: 10 Nov 2026. Each record retains its individual verification date.
+            Latest upstream status check: 14 Dec 2026. Each record retains its individual verification date.
             Fork-only work and issue reports are not counted as merged pull requests.
           </p>
         </header>
 
-        <section aria-label="Contribution metrics" className="mt-6 grid grid-cols-2 gap-px border border-[#3c3c3c] bg-[#3c3c3c] lg:grid-cols-4">
+        <section aria-label="Contribution metrics" className="mt-6 grid grid-cols-2 gap-px border border-[#3c3c3c] bg-[#3c3c3c] lg:grid-cols-3 xl:grid-cols-6">
           {metricLabels.map(([key, label]) => (
             <div key={key} className="bg-[#1e1e1e] p-4 sm:p-5">
               <p className="text-2xl font-semibold text-[#4ec9b0]">
@@ -185,7 +190,7 @@ export default function ContributionsPage() {
         </section>
 
         <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#3c3c3c] pt-5 text-xs text-[#858585]">
-          <span>Static contribution records · latest upstream check 10 Nov 2026</span>
+          <span>Static contribution records · latest upstream check 14 Dec 2026</span>
           <Link href="/" className="text-[#9cdcfe] hover:text-white">
             Return to portfolio
           </Link>

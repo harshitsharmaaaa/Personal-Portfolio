@@ -6,10 +6,10 @@ import {
 } from "@/data/contributions";
 
 const featuredIds = [
-  "conductor-1785",
+  "conductor-1894",
+  "backstage-37198",
   "draco-13",
-  "traceroot-cli-236",
-  "backstage-36510",
+  "conductor-1785",
 ];
 
 function statusClass(contribution: Contribution) {

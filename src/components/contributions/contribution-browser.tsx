@@ -13,6 +13,7 @@ const statusOrder: ContributionStatus[] = [
   "merged",
   "approved",
   "open",
+  "draft",
   "closed",
   "reviewer-validated",
   "awaiting-triage",
@@ -23,6 +24,7 @@ const statusTone: Record<ContributionStatus, string> = {
   merged: "text-[#4ec9b0]",
   approved: "text-[#d7ba7d]",
   open: "text-[#9cdcfe]",
+  draft: "text-[#ce9178]",
   closed: "text-[#c586c0]",
   "reviewer-validated": "text-[#d7ba7d]",
   "awaiting-triage": "text-[#ce9178]",
@@ -39,7 +41,7 @@ function ContributionCard({ contribution }: { contribution: Contribution }) {
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
               <span className="font-semibold text-[#569cd6]">
-                {contribution.repository}
+                {contribution.repositoryFullName ?? contribution.repository}
               </span>
               <span className="text-[#858585]">·</span>
               <span className="text-[#858585]">
@@ -116,6 +118,7 @@ function ContributionCard({ contribution }: { contribution: Contribution }) {
           </div>
         )}
         {contribution.kind === "pull-request" &&
+          contribution.upstreamState === "open" &&
           contribution.reviewEvidence?.state === "approved" &&
           contribution.reviewEvidence.commit !== contribution.headCommit && (
             <p className="text-[#d7ba7d]">
@@ -146,6 +149,28 @@ function ContributionCard({ contribution }: { contribution: Contribution }) {
             Verified {contribution.verifiedAt}
           </span>
         </div>
+        {contribution.kind === "pull-request" &&
+          (contribution.additions !== undefined ||
+            contribution.labels?.length ||
+            contribution.createdAt) && (
+            <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-[#3c3c3c] pt-3 text-[10px] text-[#858585]">
+              {contribution.additions !== undefined && (
+                <span>
+                  +{contribution.additions.toLocaleString()} −{contribution.deletions?.toLocaleString() ?? 0}
+                  {" "}· {contribution.commitCount} commit{contribution.commitCount === 1 ? "" : "s"}
+                  {contribution.changedFiles ? ` · ${contribution.changedFiles} files` : ""}
+                </span>
+              )}
+              {contribution.createdAt && (
+                <span>Created {contribution.createdAt.slice(0, 10)}</span>
+              )}
+              {contribution.mergedAt && <span>Merged {contribution.mergedAt.slice(0, 10)}</span>}
+              {contribution.isDraft && <span>Draft</span>}
+              {contribution.labels?.map((label) => (
+                <span key={label} className="text-[#9cdcfe]">{label}</span>
+              ))}
+            </div>
+          )}
         <div className="flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-[#858585]">
           {contribution.technologies.map((technology) => (
             <span key={technology}>{technology}</span>
@@ -185,6 +210,8 @@ export default function ContributionBrowser() {
         !normalizedQuery ||
         [
           item.repository,
+          item.repositoryFullName ?? "",
+          ...(item.kind === "pull-request" ? (item.labels ?? []) : []),
           item.title,
           item.summary,
           item.problem,
