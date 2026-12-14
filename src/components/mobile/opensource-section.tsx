@@ -37,7 +37,7 @@ export default function OpenSourceSection() {
     }
     return contributions.filter((c) => {
       const status = getContributionStatus(c);
-      return status === "open" || status === "awaiting-triage" || status === "fork-work";
+      return status === "open" || status === "draft" || status === "awaiting-triage" || status === "fork-work";
     });
   }, [activeTab]);
 
@@ -56,7 +56,7 @@ export default function OpenSourceSection() {
         id: "open",
         label: "In review",
         count: contributions.filter((c) =>
-          ["open", "awaiting-triage", "fork-work"].includes(getContributionStatus(c)),
+          ["open", "draft", "awaiting-triage", "fork-work"].includes(getContributionStatus(c)),
         ).length,
       },
     ],
