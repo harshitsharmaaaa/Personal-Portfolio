@@ -1,4 +1,7 @@
 export type ProjectKey =
+  | "projects/dejavu.ts"
+  | "projects/nonkernal.ts"
+  | "projects/cryptowave.ts"
   | "projects/blackbox.ts"
   | "projects/keymesh.ts"
   | "projects/ai-work-flow.ts"
@@ -23,6 +26,7 @@ export type Project = {
   routeLine: string;
   stationCode: string;
   architectureLink?: string;
+  screenshotLink?: string;
   securityLink?: string;
   contractsLink?: string;
   rustTssLink?: string;
@@ -303,6 +307,8 @@ docs/`,
       "Clerk",
       "Drizzle ORM",
       "Neon PostgreSQL",
+      "Resend",
+      "Sentry",
     ],
     description:
       "Visual drag-and-drop workflow editor with real-time multi-user editing, graph validation, topological execution, retries, execution history, asynchronous background jobs, browser automation with AI-driven web interaction, structured data extraction, browser replay, organization authentication, billing, and workflow persistence.",
@@ -429,9 +435,190 @@ docs/`,
     problem:
       "Decentralized apps often sacrifice user experience or rely on hybrid off-chain databases. This project achieves complete on-chain state persistence on Solana with deterministic PDA derivation and sub-second transaction finality.",
   },
+  "projects/dejavu.ts": {
+    id: "dejavu",
+    key: "projects/dejavu.ts",
+    title: "DEJAVU",
+    subtitle: "Local-First Developer Activity Intelligence for Windows",
+    category: "Developer Tooling / CLI / TUI",
+    status: "v0.4.0 · Published on npm",
+    routeColor: "purple",
+    routeLine: "Purple Line · Developer Tooling",
+    stationCode: "DJ-07",
+    stack: [
+      "TypeScript",
+      "Node.js 22+",
+      "Ink 8",
+      "React 19",
+      "Commander",
+      "better-sqlite3",
+      "SQLite FTS5 / WAL",
+      "PowerShell / PSReadLine",
+      "Git",
+      "GitHub CLI (gh)",
+    ],
+    description:
+      "A Windows-first, local-first developer memory: DEJAVU reconstructs terminal sessions, projects, Git activity and GitHub pull requests into one local SQLite store so you can answer what you were working on, what changed while you were away, and where to continue. v0.4 adds deterministic context intelligence — explainable handoffs, project lifecycle states, worktree/branch intelligence, a privacy control center, and accurate sync status — with no cloud telemetry, no AI API, and no stored GitHub tokens.",
+    highlights: [
+      "Full-screen Ink 8 / React 19 TUI (14 views) plus a complete non-TTY CLI command surface",
+      "PowerShell/PSReadLine history ingestion with consent, redaction, exclusions, retention, and opt-out controls",
+      "Read-only Git indexing (branches, commits, worktrees) and PR/review/CI sync through the authenticated gh CLI — never stored tokens",
+      "SQLite (better-sqlite3) with FTS5 search and WAL-safe backups; missing data is reported as missing, never as a successful empty result",
+      "Deterministic, evidence-carrying handoffs and lifecycle states (active/paused/waiting/dormant) with sources and confidence — no productivity scoring, no AI API",
+      "Privacy-first boundaries: terminal output and file contents are never collected; shell profile edits are marker-guarded and reversible",
+      "Published on npm as dejavu-terminal@0.4.0 (MIT); Windows 10/11 x64, Node.js 22+",
+    ],
+    demo: "",
+    github: "https://github.com/harshitsharmaaaa/Dejavu",
+    npm: "https://www.npmjs.com/package/dejavu-terminal",
+    screenshotLink:
+      "https://raw.githubusercontent.com/harshitsharmaaaa/Dejavu/main/docs/images/dashboard-v0.4.0.png",
+    architectureLink: "https://github.com/harshitsharmaaaa/Dejavu/tree/main/docs",
+    securityLink: "https://github.com/harshitsharmaaaa/Dejavu/blob/main/docs/PRIVACY.md",
+    metrics: [
+      { label: "npm version", value: "0.4.0" },
+      { label: "Platform", value: "Windows 10/11 x64" },
+      { label: "Interface", value: "Ink TUI + CLI" },
+      { label: "Test suite", value: "Vitest · 41 test files" },
+      { label: "Privacy", value: "Local-only, no telemetry" },
+    ],
+    problem:
+      "Terminal history, Git history, and GitHub signals live in separate places with no reliable join between them, so resuming work after time away means reconstructing context by hand — and cloud-based activity tools ask you to upload exactly the data you least want to share.",
+    securityModel:
+      "Local-first by construction: only redacted command text and working directories are collected (never terminal output or file contents), GitHub access goes through the user's own gh CLI session, imports are labelled inferred where timestamps are not exact, and privacy preview/audit commands show what is configured to be collected before anything is stored.",
+    testingDetails: [
+      "Vitest suite (41 test/spec files in the repository tree)",
+      "TypeScript typecheck via tsc --noEmit; build via tsc",
+      "Screenshots in the repository are genuine captures of the v0.4.0 Ink interface against an isolated demo workspace",
+    ],
+    limitations: [
+      "Windows 10/11 x64 only — Linux, macOS, ARM64, Bash, and Zsh are explicitly unsupported",
+      "Requires Node.js 22+; Git and gh are optional but enable repository indexing and PR sync respectively",
+      "Handoffs cannot report activity that was never collected; absence of evidence is labelled unavailable, not inactivity",
+    ],
+    whatIBuilt: [
+      "The complete DEJAVU system: CLI, Ink TUI, SQLite store with migrations and FTS5, PSReadLine ingestion, Git/worktree indexing, gh-based GitHub sync, briefing/handoff/attention engines, and the privacy control center",
+      "v0.4 context intelligence: deterministic handoffs with provenance/confidence, project lifecycle states, worktree intelligence, and sync-status reporting",
+    ],
+  },
+  "projects/nonkernal.ts": {
+    id: "nonkernal",
+    key: "projects/nonkernal.ts",
+    title: "NonKernal",
+    subtitle: "Linux in the Browser — unkernel on WebAssembly",
+    category: "Systems / WebAssembly / Emulation",
+    status: "Live Demo",
+    routeColor: "blue",
+    routeLine: "Blue Line · Backend & Systems",
+    stationCode: "NK-08",
+    stack: [
+      "TypeScript",
+      "WebAssembly",
+      "Zig",
+      "AArch64 Emulation",
+      "React",
+      "Nitro",
+      "Linux 7.x (guest)",
+      "Alpine / Debian (aarch64)",
+      "IndexedDB",
+    ],
+    description:
+      "A browser-bootable Linux machine: unkernel compiles a real Linux kernel (syscalls, scheduler, MMU, ext4, TCP/IP) to a single WebAssembly module, and only user programs are emulated, so unmodified aarch64 Alpine/Debian binaries run as-is — shell, package manager, persistent disk, and network included. My work on this repository adds the Zig-based AArch64 emulator path, kernel patches and guest images, a React desktop UI with window manager and terminal, a zero-dependency TypeScript SDK with Node and browser adapters, guest apt-proxy hardening, and the production Netlify deployment fixes that make the WASM build boot in the browser.",
+    highlights: [
+      "Zig AArch64 emulator integration with kernel patches and guest image support",
+      "React desktop UI: window manager, terminal with multiple sessions, and Nitro server routes",
+      "Zero-dependency TypeScript SDK with Node.js and browser (Web Worker) adapters",
+      "Guest apt proxying hardened against aborted upstream responses so package installs work on non-unkernel.dev origins",
+      "Production WebAssembly initialization restored on Netlify (server-side release-file fetching instead of a redirect proxy)",
+      "Reverse-engineering report, screenshots, validation logs, logo/icons/manifest/service workers",
+    ],
+    demo: "https://nonkernal.netlify.app/",
+    github: "https://github.com/harshitsharmaaaa/Kernal",
+    architectureLink: "https://github.com/harshitsharmaaaa/Kernal#how-it-works",
+    metrics: [
+      { label: "Guest userland", value: "Alpine / Debian aarch64" },
+      { label: "SDK", value: "Node + browser" },
+      { label: "In-browser boot", value: "~10 MB download" },
+      { label: "Deployment", value: "Netlify" },
+    ],
+    problem:
+      "Running a real Linux userland in a browser normally means either a slow full-system emulator or a reimplemented Unix toy that diverges from real Linux semantics. Compiling the actual kernel to WebAssembly keeps Linux's own behavior — MMU, fork/mmap/COW, ext4, TCP/IP — at close to native syscall cost, with only user binaries emulated.",
+    limitations: [
+      "Built on the open-source unkernel project (pithings/unkernel); the kernel and JIT are upstream — this repository's contributions are the emulator path, UI, SDK, proxying, and deployment layers listed above",
+      "CPU-heavy guest programs remain well behind native speed (upstream's own benchmarks); the demo is best judged as a running system, not a native-performance replacement",
+    ],
+    whatIBuilt: [
+      "Zig AArch64 emulator, kernel patches, and guest image handling",
+      "React desktop environment (window manager, terminal, settings/diagnostics surfaces) with Nitro routes",
+      "Zero-dependency TypeScript SDK with Node and browser adapters, plus apt-proxy and Netlify WASM deployment fixes",
+    ],
+  },
+  "projects/cryptowave.ts": {
+    id: "cryptowave",
+    key: "projects/cryptowave.ts",
+    title: "CryptoWave",
+    subtitle: "Password-Protected Audio Steganography Laboratory",
+    category: "Security / Cryptography",
+    status: "Implemented",
+    routeColor: "green",
+    routeLine: "Green Line · Blockchain & Web3",
+    stationCode: "CW-09",
+    stack: [
+      "Bun",
+      "TypeScript",
+      "Next.js 15",
+      "AES-256-GCM",
+      "scrypt",
+      "LSB Steganography",
+      "RIFF / WAV",
+      "Turborepo",
+    ],
+    description:
+      "Hides AES-256-GCM + scrypt encrypted secrets inside WAV audio using 1/2-bit LSB steganography, wrapped in a versioned CWAV binary protocol whose header fields are bound as authenticated-data. The monorepo implements its own scrypt (RFC 7914) and AES-GCM (SHA-256, AES, GHASH) cryptography packages, an in-repo HTTP router, a strict RIFF/WAV codec with SNR metrics, a REST API, a Next.js security-console frontend, and a developer CLI. My contributions include preserving the encrypted original WAV inside the stego output with a byte-identical restore/download flow and its documentation.",
+    highlights: [
+      "CWAV v1 packet: magic/version/KDF/cipher/LSB-depth header bound as GCM AAD, with strict bounds and truncation validation",
+      "In-repo cryptography: scrypt KDF (N=32768, r=8, p=1) and AES-256-GCM implemented in-tree — no external crypto dependency",
+      "1-bit LSB at >100 dB SNR for transparency, 2-bit mode for 2x capacity at >90 dB, with RMS/SNR/capacity metrics",
+      "Original-audio recovery: the encrypted original WAV is preserved through embedding and restorable byte-identically (my contribution, with restore API + docs)",
+      "REST API (encode/decode/analyze with metrics headers), Next.js laboratory UI, and a Bun CLI with E2E demo harness",
+    ],
+    demo: "",
+    github: "https://github.com/harshitsharmaaaa/Crypto_project",
+    metrics: [
+      { label: "Cipher", value: "AES-256-GCM" },
+      { label: "KDF", value: "scrypt N=32768" },
+      { label: "LSB modes", value: "1-bit / 2-bit" },
+      { label: "SNR @1-bit", value: ">100 dB" },
+    ],
+    problem:
+      "Covert storage needs confidentiality, tamper evidence, and imperceptibility at once: encrypting without hiding draws attention, and hiding without authentication lets carriers be modified undetected. CryptoWave binds the embedding parameters into the authenticated header so tampering fails closed, while measuring exactly how much signal quality each LSB depth costs.",
+    testingDetails: [
+      "Unit + API integration tests via bun run test",
+      "Type checks via bun run check-types; E2E terminal demo via bun run demo",
+      "docs/ contains the architecture, protocol specification, cryptography notes, and threat model",
+    ],
+    whatIBuilt: [
+      "Original-WAV preservation through the embed pipeline with byte-identical restore/download endpoints and recovery documentation",
+      "Contributions across the API audio handling; the in-repo crypto/HTTP replacements landed via a merged internal-libs collaboration",
+    ],
+  },
 };
 
-export const allProjectList: Project[] = Object.values(projects);
+const projectPriority: Project["id"][] = [
+  "dejavu",
+  "ai-work-flow",
+  "nonkernal",
+  "rate-limiter",
+  "blackbox",
+  "keymesh",
+  "cryptowave",
+  "crypt",
+  "solana-notes",
+];
+
+export const allProjectList: Project[] = Object.values(projects).sort(
+  (a, b) => projectPriority.indexOf(a.id) - projectPriority.indexOf(b.id),
+);
 
 export const profile = {
   name: "Harshit Sharma",
@@ -473,7 +660,13 @@ export const routesData = [
       "Fastify",
       "Nginx",
     ],
-    projectKeys: ["projects/blackbox.ts", "projects/rate-limiter.ts"] as ProjectKey[],
+    projectKeys: [
+      "projects/dejavu.ts",
+      "projects/nonkernal.ts",
+      "projects/blackbox.ts",
+      "projects/rate-limiter.ts",
+      "projects/cryptowave.ts",
+    ] as ProjectKey[],
   },
   {
     id: "route-red",
@@ -567,7 +760,7 @@ export const journeyMilestones = [
     route: "Purple Express Line",
     routeColor: "purple",
     summary:
-      "Contributed 17 merged upstream PRs across Conductor, Draco, Backstage, TraceRoot, and self-healing-hybrid-RAG, plus reviewer-validated work in Hono. Draco #9 and #11 cover overlapping hardening.",
+      "Contributed 24 merged upstream PRs across Conductor, Draco, Backstage, TraceRoot, and self-healing-hybrid-RAG, plus reviewer-validated work in Hono. Draco #9 and #11 cover overlapping hardening.",
     tags: ["Conductor", "Draco", "Backstage", "TraceRoot", "Hono"],
   },
 ] as const;

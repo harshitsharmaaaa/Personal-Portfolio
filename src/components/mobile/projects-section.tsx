@@ -14,6 +14,7 @@ const routeColors: Record<Project["routeColor"], string> = {
 };
 
 const extraLinks: { key: keyof Project; label: string }[] = [
+  { key: "screenshotLink", label: "Screenshot" },
   { key: "architectureLink", label: "Architecture" },
   { key: "securityLink", label: "Security model" },
   { key: "contractsLink", label: "Smart contracts" },

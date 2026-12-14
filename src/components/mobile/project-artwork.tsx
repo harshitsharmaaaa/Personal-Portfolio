@@ -52,6 +52,9 @@ export default function ProjectArtwork({
         {projectId.toUpperCase()}
       </text>
 
+      {projectId === "dejavu" && <DejavuArt color={color} />}
+      {projectId === "nonkernal" && <NonKernalArt color={color} />}
+      {projectId === "cryptowave" && <CryptoWaveArt color={color} />}
       {projectId === "blackbox" && <BlackBoxArt color={color} />}
       {projectId === "keymesh" && <KeyMeshArt color={color} />}
       {projectId === "ai-work-flow" && <WorkflowArt color={color} />}
@@ -300,6 +303,64 @@ function NotesArt({ color }: { color: string }) {
       <g transform="translate(228 286)">
         <rect width="196" height="40" rx="20" fill="#0c1428" stroke={color} strokeOpacity="0.5" />
         <text x="98" y="25" textAnchor="middle" fill="#c7f0dd" fontSize="11" fontFamily="ui-monospace, monospace">PDA · ON-CHAIN CRUD</text>
+      </g>
+    </g>
+  );
+}
+
+function DejavuArt({ color }: { color: string }) {
+  return (
+    <g>
+      <g transform="translate(56 64)">
+        <rect width="528" height="196" rx="12" fill="url(#art-panel)" stroke={color} strokeOpacity="0.7" />
+        <text x="18" y="30" fill="#eaf1ff" fontSize="13" fontFamily="ui-monospace, monospace" fontWeight="700">DEJAVU · OVERVIEW</text>
+        <rect x="18" y="44" width="492" height="118" rx="8" fill="#0c1428" stroke={color} strokeOpacity="0.35" />
+        {["1 Overview", "2 Projects", "3 Git", "4 Pull Requests", "5 Timeline"].map((row, i) => (
+          <text key={row} x="30" y={68 + i * 22} fill={i === 0 ? color : "#8fa5c9"} fontSize="11" fontFamily="ui-monospace, monospace">{i === 0 ? "▸" : " "} {row}</text>
+        ))}
+        <text x="230" y="68" fill="#8fa5c9" fontSize="10" fontFamily="ui-monospace, monospace">handoff ready · sync ok</text>
+        <text x="230" y="90" fill="#8fa5c9" fontSize="10" fontFamily="ui-monospace, monospace">FTS5 search · WAL backup</text>
+        <text x="230" y="112" fill="#8fa5c9" fontSize="10" fontFamily="ui-monospace, monospace">privacy: local-only</text>
+      </g>
+      <Flow d="M120 260 C 220 260, 220 288, 320 288" color={color} />
+      <g transform="translate(200 282)">
+        <rect width="240" height="36" rx="18" fill="#0d1a2f" stroke={color} strokeOpacity="0.5" />
+        <text x="120" y="23" textAnchor="middle" fill="#d9c8ff" fontSize="11" fontFamily="ui-monospace, monospace">briefing · handoff · recall</text>
+      </g>
+    </g>
+  );
+}
+
+function NonKernalArt({ color }: { color: string }) {
+  return (
+    <g>
+      <NodeBox x={44} y={92} w={150} h={86} color={color} label="BROWSER" sub="WebAssembly" />
+      <Flow d="M194 135 C 222 135, 222 135, 250 135" color={color} />
+      <NodeBox x={250} y={92} w={150} h={86} color="#f4c04f" label="LINUX 7.x" sub="real kernel · MMU" />
+      <Flow d="M400 135 C 428 135, 428 135, 456 135" color={color} />
+      <NodeBox x={456} y={92} w={150} h={86} color="#f05257" label="AARCH64" sub="Alpine / Debian" />
+      <g transform="translate(44 216)" fill="#86a0c6" fontSize="11" fontFamily="ui-monospace, monospace">
+        <text x="0" y="0">Zig emulator · React desktop · TS SDK</text>
+        <text x="0" y="20">ext4 overlay · TCP/IP · IndexedDB disk</text>
+      </g>
+      <circle cx="320" cy="288" r="17" fill="#13203c" stroke={color} strokeOpacity="0.6" />
+      <text x="320" y="293" textAnchor="middle" fill="#cfe3ff" fontSize="11" fontFamily="ui-monospace, monospace">$ _</text>
+    </g>
+  );
+}
+
+function CryptoWaveArt({ color }: { color: string }) {
+  return (
+    <g>
+      <NodeBox x={44} y={96} w={140} h={78} color={color} label="MESSAGE" sub="+ password" />
+      <Flow d="M184 135 C 216 135, 216 135, 248 135" color={color} />
+      <NodeBox x={248} y={96} w={160} h={78} color="#f4c04f" label="AES-256-GCM" sub="scrypt · AAD-bound" />
+      <Flow d="M408 135 C 440 135, 440 135, 472 135" color={color} />
+      <NodeBox x={472} y={96} w={140} h={78} color="#f05257" label="CWAV" sub="LSB in WAV" />
+      <g transform="translate(44 216)">
+        <rect width="552" height="54" rx="10" fill="#0c1428" stroke={color} strokeOpacity="0.35" />
+        <text x="18" y="23" fill="#a9c1e4" fontSize="11" fontFamily="ui-monospace, monospace">1-bit SNR &gt;100 dB · 2-bit 2x capacity</text>
+        <text x="18" y="42" fill="#8fa5c9" fontSize="11" fontFamily="ui-monospace, monospace">in-repo scrypt + AES-GCM · byte-identical WAV restore</text>
       </g>
     </g>
   );

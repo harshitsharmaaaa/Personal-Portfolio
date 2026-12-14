@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import OpenSourcePreview from "@/components/contributions/open-source-preview";
 
-type FileKey = "about.tsx" | "open-source.tsx" | "projects/blackbox.ts" | "projects/keymesh.ts" | "projects/crypt.ts" | "projects/solana-notes.ts" | "projects/ai-work-flow.ts" | "projects/rate-limiter.ts" | "skills.json" | "education.md" | "contact.tsx";
+type FileKey = "about.tsx" | "open-source.tsx" | "projects/dejavu.ts" | "projects/nonkernal.ts" | "projects/cryptowave.ts" | "projects/blackbox.ts" | "projects/keymesh.ts" | "projects/crypt.ts" | "projects/solana-notes.ts" | "projects/ai-work-flow.ts" | "projects/rate-limiter.ts" | "skills.json" | "education.md" | "contact.tsx";
 type FolderKey = "portfolio" | "projects";
 type Activity = "explorer" | "search" | "source" | "extensions";
 type Theme = "dark" | "light";
@@ -20,6 +20,7 @@ type Project = {
   category?: string;
   subtitle?: string;
   architectureLink?: string;
+  screenshotLink?: string;
   securityLink?: string;
   contractsLink?: string;
   rustTssLink?: string;
@@ -49,6 +50,9 @@ const STORAGE_KEY = "harshit-vscode-state-v2";
 const fileMeta: Record<FileKey, { label: string; icon: string; mode: string; folder: FolderKey; color: string }> = {
   "about.tsx": { label: "about.tsx", icon: "⚛", mode: "TypeScript React", folder: "portfolio", color: "text-[#61dafb]" },
   "open-source.tsx": { label: "open-source.tsx", icon: "⑂", mode: "TypeScript React", folder: "portfolio", color: "text-[#4ec9b0]" },
+  "projects/dejavu.ts": { label: "dejavu.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
+  "projects/nonkernal.ts": { label: "nonkernal.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
+  "projects/cryptowave.ts": { label: "cryptowave.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
   "projects/blackbox.ts": { label: "blackbox.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
   "projects/keymesh.ts": { label: "keymesh.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
   "projects/ai-work-flow.ts": { label: "ai-work-flow.ts", icon: "TS", mode: "TypeScript", folder: "projects", color: "text-[#3178c6]" },
@@ -377,7 +381,159 @@ docs/`,
     ],
     demo: "https://note-dapp.netlify.app/",
     github: "https://github.com/harshitsharmaaaa/noteTaking-Dapp",
+  },  "projects/dejavu.ts": {
+    title: "DEJAVU",
+    subtitle: "Local-First Developer Activity Intelligence for Windows",
+    category: "Developer Tooling / CLI / TUI",
+    status: "v0.4.0 · Published on npm",
+    stack: [
+      "TypeScript",
+      "Node.js 22+",
+      "Ink 8",
+      "React 19",
+      "Commander",
+      "better-sqlite3",
+      "SQLite FTS5 / WAL",
+      "PowerShell / PSReadLine",
+      "Git",
+      "GitHub CLI (gh)",
+    ],
+    description:
+      "A Windows-first, local-first developer memory: DEJAVU reconstructs terminal sessions, projects, Git activity and GitHub pull requests into one local SQLite store so you can answer what you were working on, what changed while you were away, and where to continue. v0.4 adds deterministic context intelligence — explainable handoffs, project lifecycle states, worktree/branch intelligence, a privacy control center, and accurate sync status — with no cloud telemetry, no AI API, and no stored GitHub tokens.",
+    highlights: [
+      "Full-screen Ink 8 / React 19 TUI (14 views) plus a complete non-TTY CLI command surface",
+      "PowerShell/PSReadLine history ingestion with consent, redaction, exclusions, retention, and opt-out controls",
+      "Read-only Git indexing (branches, commits, worktrees) and PR/review/CI sync through the authenticated gh CLI — never stored tokens",
+      "SQLite (better-sqlite3) with FTS5 search and WAL-safe backups; missing data is reported as missing, never as a successful empty result",
+      "Deterministic, evidence-carrying handoffs and lifecycle states (active/paused/waiting/dormant) with sources and confidence — no productivity scoring, no AI API",
+      "Privacy-first boundaries: terminal output and file contents are never collected; shell profile edits are marker-guarded and reversible",
+      "Published on npm as dejavu-terminal@0.4.0 (MIT); Windows 10/11 x64, Node.js 22+",
+    ],
+    demo: "",
+    github: "https://github.com/harshitsharmaaaa/Dejavu",
+    npm: "https://www.npmjs.com/package/dejavu-terminal",
+    screenshotLink:
+      "https://raw.githubusercontent.com/harshitsharmaaaa/Dejavu/main/docs/images/dashboard-v0.4.0.png",
+    architectureLink: "https://github.com/harshitsharmaaaa/Dejavu/tree/main/docs",
+    securityLink: "https://github.com/harshitsharmaaaa/Dejavu/blob/main/docs/PRIVACY.md",
+    metrics: [
+      { label: "npm version", value: "0.4.0" },
+      { label: "Platform", value: "Windows 10/11 x64" },
+      { label: "Interface", value: "Ink TUI + CLI" },
+      { label: "Test suite", value: "Vitest · 41 test files" },
+      { label: "Privacy", value: "Local-only, no telemetry" },
+    ],
+    problem:
+      "Terminal history, Git history, and GitHub signals live in separate places with no reliable join between them, so resuming work after time away means reconstructing context by hand — and cloud-based activity tools ask you to upload exactly the data you least want to share.",
+    securityModel:
+      "Local-first by construction: only redacted command text and working directories are collected (never terminal output or file contents), GitHub access goes through the user's own gh CLI session, imports are labelled inferred where timestamps are not exact, and privacy preview/audit commands show what is configured to be collected before anything is stored.",
+    testingDetails: [
+      "Vitest suite (41 test/spec files in the repository tree)",
+      "TypeScript typecheck via tsc --noEmit; build via tsc",
+      "Screenshots in the repository are genuine captures of the v0.4.0 Ink interface against an isolated demo workspace",
+    ],
+    limitations: [
+      "Windows 10/11 x64 only — Linux, macOS, ARM64, Bash, and Zsh are explicitly unsupported",
+      "Requires Node.js 22+; Git and gh are optional but enable repository indexing and PR sync respectively",
+      "Handoffs cannot report activity that was never collected; absence of evidence is labelled unavailable, not inactivity",
+    ],
+    whatIBuilt: [
+      "The complete DEJAVU system: CLI, Ink TUI, SQLite store with migrations and FTS5, PSReadLine ingestion, Git/worktree indexing, gh-based GitHub sync, briefing/handoff/attention engines, and the privacy control center",
+      "v0.4 context intelligence: deterministic handoffs with provenance/confidence, project lifecycle states, worktree intelligence, and sync-status reporting",
+    ],
   },
+  "projects/nonkernal.ts": {
+    title: "NonKernal",
+    subtitle: "Linux in the Browser — unkernel on WebAssembly",
+    category: "Systems / WebAssembly / Emulation",
+    status: "Live Demo",
+    stack: [
+      "TypeScript",
+      "WebAssembly",
+      "Zig",
+      "AArch64 Emulation",
+      "React",
+      "Nitro",
+      "Linux 7.x (guest)",
+      "Alpine / Debian (aarch64)",
+      "IndexedDB",
+    ],
+    description:
+      "A browser-bootable Linux machine: unkernel compiles a real Linux kernel (syscalls, scheduler, MMU, ext4, TCP/IP) to a single WebAssembly module, and only user programs are emulated, so unmodified aarch64 Alpine/Debian binaries run as-is — shell, package manager, persistent disk, and network included. My work on this repository adds the Zig-based AArch64 emulator path, kernel patches and guest images, a React desktop UI with window manager and terminal, a zero-dependency TypeScript SDK with Node and browser adapters, guest apt-proxy hardening, and the production Netlify deployment fixes that make the WASM build boot in the browser.",
+    highlights: [
+      "Zig AArch64 emulator integration with kernel patches and guest image support",
+      "React desktop UI: window manager, terminal with multiple sessions, and Nitro server routes",
+      "Zero-dependency TypeScript SDK with Node.js and browser (Web Worker) adapters",
+      "Guest apt proxying hardened against aborted upstream responses so package installs work on non-unkernel.dev origins",
+      "Production WebAssembly initialization restored on Netlify (server-side release-file fetching instead of a redirect proxy)",
+      "Reverse-engineering report, screenshots, validation logs, logo/icons/manifest/service workers",
+    ],
+    demo: "https://nonkernal.netlify.app/",
+    github: "https://github.com/harshitsharmaaaa/Kernal",
+    architectureLink: "https://github.com/harshitsharmaaaa/Kernal#how-it-works",
+    metrics: [
+      { label: "Guest userland", value: "Alpine / Debian aarch64" },
+      { label: "SDK", value: "Node + browser" },
+      { label: "In-browser boot", value: "~10 MB download" },
+      { label: "Deployment", value: "Netlify" },
+    ],
+    problem:
+      "Running a real Linux userland in a browser normally means either a slow full-system emulator or a reimplemented Unix toy that diverges from real Linux semantics. Compiling the actual kernel to WebAssembly keeps Linux's own behavior — MMU, fork/mmap/COW, ext4, TCP/IP — at close to native syscall cost, with only user binaries emulated.",
+    limitations: [
+      "Built on the open-source unkernel project (pithings/unkernel); the kernel and JIT are upstream — this repository's contributions are the emulator path, UI, SDK, proxying, and deployment layers listed above",
+      "CPU-heavy guest programs remain well behind native speed (upstream's own benchmarks); the demo is best judged as a running system, not a native-performance replacement",
+    ],
+    whatIBuilt: [
+      "Zig AArch64 emulator, kernel patches, and guest image handling",
+      "React desktop environment (window manager, terminal, settings/diagnostics surfaces) with Nitro routes",
+      "Zero-dependency TypeScript SDK with Node and browser adapters, plus apt-proxy and Netlify WASM deployment fixes",
+    ],
+  },
+  "projects/cryptowave.ts": {
+    title: "CryptoWave",
+    subtitle: "Password-Protected Audio Steganography Laboratory",
+    category: "Security / Cryptography",
+    status: "Implemented",
+    stack: [
+      "Bun",
+      "TypeScript",
+      "Next.js 15",
+      "AES-256-GCM",
+      "scrypt",
+      "LSB Steganography",
+      "RIFF / WAV",
+      "Turborepo",
+    ],
+    description:
+      "Hides AES-256-GCM + scrypt encrypted secrets inside WAV audio using 1/2-bit LSB steganography, wrapped in a versioned CWAV binary protocol whose header fields are bound as authenticated-data. The monorepo implements its own scrypt (RFC 7914) and AES-GCM (SHA-256, AES, GHASH) cryptography packages, an in-repo HTTP router, a strict RIFF/WAV codec with SNR metrics, a REST API, a Next.js security-console frontend, and a developer CLI. My contributions include preserving the encrypted original WAV inside the stego output with a byte-identical restore/download flow and its documentation.",
+    highlights: [
+      "CWAV v1 packet: magic/version/KDF/cipher/LSB-depth header bound as GCM AAD, with strict bounds and truncation validation",
+      "In-repo cryptography: scrypt KDF (N=32768, r=8, p=1) and AES-256-GCM implemented in-tree — no external crypto dependency",
+      "1-bit LSB at >100 dB SNR for transparency, 2-bit mode for 2x capacity at >90 dB, with RMS/SNR/capacity metrics",
+      "Original-audio recovery: the encrypted original WAV is preserved through embedding and restorable byte-identically (my contribution, with restore API + docs)",
+      "REST API (encode/decode/analyze with metrics headers), Next.js laboratory UI, and a Bun CLI with E2E demo harness",
+    ],
+    demo: "",
+    github: "https://github.com/harshitsharmaaaa/Crypto_project",
+    metrics: [
+      { label: "Cipher", value: "AES-256-GCM" },
+      { label: "KDF", value: "scrypt N=32768" },
+      { label: "LSB modes", value: "1-bit / 2-bit" },
+      { label: "SNR @1-bit", value: ">100 dB" },
+    ],
+    problem:
+      "Covert storage needs confidentiality, tamper evidence, and imperceptibility at once: encrypting without hiding draws attention, and hiding without authentication lets carriers be modified undetected. CryptoWave binds the embedding parameters into the authenticated header so tampering fails closed, while measuring exactly how much signal quality each LSB depth costs.",
+    testingDetails: [
+      "Unit + API integration tests via bun run test",
+      "Type checks via bun run check-types; E2E terminal demo via bun run demo",
+      "docs/ contains the architecture, protocol specification, cryptography notes, and threat model",
+    ],
+    whatIBuilt: [
+      "Original-WAV preservation through the embed pipeline with byte-identical restore/download endpoints and recovery documentation",
+      "Contributions across the API audio handling; the in-repo crypto/HTTP replacements landed via a merged internal-libs collaboration",
+    ],
+  },
+
 };
 
 const terminalBoot = ["pnpm dev --portfolio", "whoami", "cat contact.tsx", "git status --short"];
@@ -393,7 +549,7 @@ function FileIcon({ file }: { file: FileKey }) {
 
 export default function DesktopPortfolio({ active = true }: { active?: boolean }) {
   const [activeFile, setActiveFile] = useState<FileKey>("about.tsx");
-  const [openTabs, setOpenTabs] = useState<FileKey[]>(["about.tsx", "projects/keymesh.ts", "projects/ai-work-flow.ts", "skills.json"]);
+  const [openTabs, setOpenTabs] = useState<FileKey[]>(["about.tsx", "projects/dejavu.ts", "projects/keymesh.ts", "projects/ai-work-flow.ts", "skills.json"]);
   const [activity, setActivity] = useState<Activity>("explorer");
   const [explorerOpen, setExplorerOpen] = useState(true);
   const [terminalOpen, setTerminalOpen] = useState(true);
@@ -560,7 +716,7 @@ export default function DesktopPortfolio({ active = true }: { active?: boolean }
 
     {paletteOpen && <div className="fixed inset-0 z-50 bg-black/30 pt-16"><div className="mx-auto w-[min(680px,92vw)] overflow-hidden rounded-md border border-[#454545] bg-[#252526] shadow-2xl"><input autoFocus aria-label="Command palette" value={paletteQuery} onChange={(e) => setPaletteQuery(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && paletteItems[0]) openFile(paletteItems[0]); }} className="w-full border-b border-[#3c3c3c] bg-[#3c3c3c] px-4 py-3 text-sm outline-none" placeholder="Type a file name or command..." />{paletteItems.map((file) => <button key={file} onClick={() => openFile(file)} className="flex w-full items-center gap-3 px-4 py-2 text-left text-sm hover:bg-[#094771]"><FileIcon file={file}/>{file}</button>)}<button onClick={() => setTheme((t) => t === "dark" ? "light" : "dark")} className="flex w-full px-4 py-2 text-left text-sm hover:bg-[#094771]">Toggle Color Theme</button></div></div>}
     {context && <div className="fixed z-50 w-44 rounded border border-[#454545] bg-[#252526] py-1 text-[12px] shadow-xl" style={{ left: context.x, top: context.y }}><button onClick={() => closeTab(context.file)} className="block w-full px-3 py-1.5 text-left hover:bg-[#094771]">Close</button><button onClick={() => setOpenTabs([context.file])} className="block w-full px-3 py-1.5 text-left hover:bg-[#094771]">Close Others</button><button onClick={() => navigator.clipboard?.writeText(context.file)} className="block w-full px-3 py-1.5 text-left hover:bg-[#094771]">Copy Path</button></div>}
-    {preview && <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4"><div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-[#3c3c3c] bg-[#252526] p-6 shadow-2xl"><div className="mb-4 flex items-center justify-between border-b border-[#3c3c3c] pb-3"><h2 className="text-xl font-bold text-white">{preview.title}</h2><button onClick={() => setPreview(null)} className="text-gray-400 hover:text-white text-xl">×</button></div>{preview.title === "Contact" ? <div className="space-y-3 text-sm"><a href="mailto:harshitjob0027@gmail.com" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📧 harshitjob0027@gmail.com</a><a href="tel:+919145825568" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📱 +91 9145825568</a><span className="text-[#ce9178] flex items-center gap-2">📍 Chennai, India</span><a href="https://drive.google.com/file/d/1wS3CkyxfTZw1rLHuu3ZULIuC1gVvRXNA/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📄 Resume</a><a href="https://github.com/harshitsharmaaaa/" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">🐙 GitHub</a><a href="https://www.linkedin.com/in/harshit-sharma-46a210341/" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">💼 LinkedIn</a><a href="https://x.com/Harshit_Codess" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">𝕏 Twitter</a></div> : <div className="space-y-6">{preview.subtitle && <p className="text-sm font-semibold text-[#4ec9b0]">{preview.subtitle}</p>}{preview.status && <div className="flex items-center gap-2"><span className="rounded bg-[#0e639c] px-2 py-0.5 text-xs text-white font-medium">{preview.status}</span>{preview.category && <span className="text-xs text-[#858585]">• {preview.category}</span>}</div>}{preview.metrics && <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c]">{preview.metrics.map((m) => <div key={m.label} className="text-center"><div className="text-lg font-bold text-[#4ec9b0]">{m.value}</div><div className="text-[11px] text-[#858585]">{m.label}</div></div>)}</div>}<p className="text-sm leading-6 text-[#d4d4d4]">{preview.description}</p><div className="flex flex-wrap gap-2">{preview.stack.map((s) => <span key={s} className="rounded bg-[#37373d] px-2 py-1 text-xs text-[#ce9178] border border-[#454545]">{s}</span>)}</div><div className="flex flex-wrap gap-2 pt-1">{preview.github && <a href={preview.github} target="_blank" rel="noopener noreferrer" className="rounded bg-[#007acc] px-3 py-1.5 text-xs text-white font-semibold hover:bg-[#0e86d4]">GitHub</a>}{preview.architectureLink && <a href={preview.architectureLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Architecture</a>}{preview.securityLink && <a href={preview.securityLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Security</a>}{preview.contractsLink && <a href={preview.contractsLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Contracts</a>}{preview.rustTssLink && <a href={preview.rustTssLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Rust TSS</a>}{preview.sdkLink && <a href={preview.sdkLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">SDK</a>}{preview.demo && <a href={preview.demo} target="_blank" rel="noopener noreferrer" className="rounded bg-[#007acc] px-3 py-1.5 text-xs text-white hover:bg-[#0e86d4]">Live Demo</a>}{preview.npm && <a href={preview.npm} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs">npm</a>}</div>{preview.problem && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Problem & Threats Addressed</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.problem}</p></div>}{preview.architectureDiagram && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Architecture Diagram</h3><pre className="p-3 bg-[#1e1e1e] rounded text-[11px] font-mono text-[#ce9178] overflow-x-auto border border-[#3c3c3c]">{preview.architectureDiagram}</pre></div>}{preview.executionFlow && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Complete Execution Flow</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c] font-mono text-[#4ec9b0]">{preview.executionFlow}</p></div>}{preview.whyAsync && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Why Asynchronous Execution?</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c]">{preview.whyAsync}</p></div>}{preview.componentBreakdown && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Architecture Component Breakdown</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1.5">{preview.componentBreakdown.map((c, idx) => <li key={idx}>{c}</li>)}</ul></div>}{preview.transactionFlow && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Transaction Flow</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-2 rounded border border-[#3c3c3c]">{preview.transactionFlow}</p></div>}{preview.policyEngine && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Policy Engine</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.policyEngine}</p></div>}{preview.guardianRecovery && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Guardian Recovery</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.guardianRecovery}</p></div>}{preview.thresholdEcdsa && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Threshold ECDSA</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.thresholdEcdsa}</p></div>}{preview.tssLifecycle && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">TSS Key Lifecycle</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.tssLifecycle}</p></div>}{preview.securityModel && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Security Model</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.securityModel}</p></div>}{preview.testingDetails && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Testing & Invariants</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.testingDetails.map((t, idx) => <li key={idx}>{t}</li>)}</ul></div>}{preview.whatIBuilt && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">What I Built</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.whatIBuilt.map((w, idx) => <li key={idx}>{w}</li>)}</ul></div>}{preview.limitations && <div className="space-y-1 rounded border border-[#d7ba7d] bg-[#2d2a1e] p-3"><h3 className="text-xs uppercase font-bold text-[#d7ba7d] tracking-wider">Security Boundaries & Current Limitations</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.limitations.map((l, idx) => <li key={idx}>{l}</li>)}</ul></div>}{preview.repoStructure && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Repository Structure</h3><pre className="p-3 bg-[#1e1e1e] rounded text-[11px] font-mono text-[#9cdcfe] border border-[#3c3c3c]">{preview.repoStructure}</pre></div>}<div><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider mb-2">Key Highlights</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.highlights.map((h) => <li key={h}>{h}</li>)}</ul></div></div>}</div></div>}
+    {preview && <div className="fixed inset-0 z-50 grid place-items-center bg-black/60 p-4"><div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-lg border border-[#3c3c3c] bg-[#252526] p-6 shadow-2xl"><div className="mb-4 flex items-center justify-between border-b border-[#3c3c3c] pb-3"><h2 className="text-xl font-bold text-white">{preview.title}</h2><button onClick={() => setPreview(null)} className="text-gray-400 hover:text-white text-xl">×</button></div>{preview.title === "Contact" ? <div className="space-y-3 text-sm"><a href="mailto:harshitjob0027@gmail.com" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📧 harshitjob0027@gmail.com</a><a href="tel:+919145825568" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📱 +91 9145825568</a><span className="text-[#ce9178] flex items-center gap-2">📍 Chennai, India</span><a href="https://drive.google.com/file/d/1wS3CkyxfTZw1rLHuu3ZULIuC1gVvRXNA/view?usp=sharing" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">📄 Resume</a><a href="https://github.com/harshitsharmaaaa/" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">🐙 GitHub</a><a href="https://www.linkedin.com/in/harshit-sharma-46a210341/" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">💼 LinkedIn</a><a href="https://x.com/Harshit_Codess" target="_blank" rel="noopener noreferrer" className="text-[#ce9178] hover:text-[#4ec9b0] flex items-center gap-2">𝕏 Twitter</a></div> : <div className="space-y-6">{preview.subtitle && <p className="text-sm font-semibold text-[#4ec9b0]">{preview.subtitle}</p>}{preview.status && <div className="flex items-center gap-2"><span className="rounded bg-[#0e639c] px-2 py-0.5 text-xs text-white font-medium">{preview.status}</span>{preview.category && <span className="text-xs text-[#858585]">• {preview.category}</span>}</div>}{preview.metrics && <div className="grid grid-cols-2 gap-3 sm:grid-cols-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c]">{preview.metrics.map((m) => <div key={m.label} className="text-center"><div className="text-lg font-bold text-[#4ec9b0]">{m.value}</div><div className="text-[11px] text-[#858585]">{m.label}</div></div>)}</div>}<p className="text-sm leading-6 text-[#d4d4d4]">{preview.description}</p><div className="flex flex-wrap gap-2">{preview.stack.map((s) => <span key={s} className="rounded bg-[#37373d] px-2 py-1 text-xs text-[#ce9178] border border-[#454545]">{s}</span>)}</div><div className="flex flex-wrap gap-2 pt-1">{preview.github && <a href={preview.github} target="_blank" rel="noopener noreferrer" className="rounded bg-[#007acc] px-3 py-1.5 text-xs text-white font-semibold hover:bg-[#0e86d4]">GitHub</a>}{preview.architectureLink && <a href={preview.architectureLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Architecture</a>}{preview.screenshotLink && <a href={preview.screenshotLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Screenshot</a>}{preview.securityLink && <a href={preview.securityLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Security</a>}{preview.contractsLink && <a href={preview.contractsLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Contracts</a>}{preview.rustTssLink && <a href={preview.rustTssLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">Rust TSS</a>}{preview.sdkLink && <a href={preview.sdkLink} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs hover:bg-[#333]">SDK</a>}{preview.demo && <a href={preview.demo} target="_blank" rel="noopener noreferrer" className="rounded bg-[#007acc] px-3 py-1.5 text-xs text-white hover:bg-[#0e86d4]">Live Demo</a>}{preview.npm && <a href={preview.npm} target="_blank" rel="noopener noreferrer" className="rounded border border-[#555] px-3 py-1.5 text-xs">npm</a>}</div>{preview.problem && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Problem & Threats Addressed</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.problem}</p></div>}{preview.architectureDiagram && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Architecture Diagram</h3><pre className="p-3 bg-[#1e1e1e] rounded text-[11px] font-mono text-[#ce9178] overflow-x-auto border border-[#3c3c3c]">{preview.architectureDiagram}</pre></div>}{preview.executionFlow && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Complete Execution Flow</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c] font-mono text-[#4ec9b0]">{preview.executionFlow}</p></div>}{preview.whyAsync && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Why Asynchronous Execution?</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-3 rounded border border-[#3c3c3c]">{preview.whyAsync}</p></div>}{preview.componentBreakdown && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Architecture Component Breakdown</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1.5">{preview.componentBreakdown.map((c, idx) => <li key={idx}>{c}</li>)}</ul></div>}{preview.transactionFlow && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Transaction Flow</h3><p className="text-xs text-[#d4d4d4] leading-5 bg-[#1e1e1e] p-2 rounded border border-[#3c3c3c]">{preview.transactionFlow}</p></div>}{preview.policyEngine && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Policy Engine</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.policyEngine}</p></div>}{preview.guardianRecovery && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Guardian Recovery</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.guardianRecovery}</p></div>}{preview.thresholdEcdsa && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Threshold ECDSA</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.thresholdEcdsa}</p></div>}{preview.tssLifecycle && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">TSS Key Lifecycle</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.tssLifecycle}</p></div>}{preview.securityModel && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Security Model</h3><p className="text-xs text-[#d4d4d4] leading-5">{preview.securityModel}</p></div>}{preview.testingDetails && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Testing & Invariants</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.testingDetails.map((t, idx) => <li key={idx}>{t}</li>)}</ul></div>}{preview.whatIBuilt && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">What I Built</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.whatIBuilt.map((w, idx) => <li key={idx}>{w}</li>)}</ul></div>}{preview.limitations && <div className="space-y-1 rounded border border-[#d7ba7d] bg-[#2d2a1e] p-3"><h3 className="text-xs uppercase font-bold text-[#d7ba7d] tracking-wider">Security Boundaries & Current Limitations</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.limitations.map((l, idx) => <li key={idx}>{l}</li>)}</ul></div>}{preview.repoStructure && <div className="space-y-1"><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider">Repository Structure</h3><pre className="p-3 bg-[#1e1e1e] rounded text-[11px] font-mono text-[#9cdcfe] border border-[#3c3c3c]">{preview.repoStructure}</pre></div>}<div><h3 className="text-xs uppercase font-bold text-[#569cd6] tracking-wider mb-2">Key Highlights</h3><ul className="list-disc pl-4 text-xs text-[#d4d4d4] space-y-1">{preview.highlights.map((h) => <li key={h}>{h}</li>)}</ul></div></div>}</div></div>}
   </main>;
 }
 
@@ -568,7 +724,7 @@ function SidePanel({ activity, activeFile, openFile, folders, setFolders }: { ac
   if (activity === "search") return <aside className="h-full border-r border-[#3c3c3c] bg-[#252526]"><PanelTitle title="Search"/><div className="p-3"><input className="w-full border border-[#3c3c3c] bg-[#3c3c3c] px-2 py-1 text-[12px] outline-none" placeholder="Search Harshit portfolio"/><p className="mt-3 text-[12px] text-[#858585]">5 results in projects, skills, contact.</p></div></aside>;
   if (activity === "source") return <aside className="h-full border-r border-[#3c3c3c] bg-[#252526]"><PanelTitle title="Source Control"/><div className="p-3 text-[12px]"><p className="mb-2 text-[#cccccc]">CHANGES</p>{["about.tsx", "projects/blackbox.ts", "projects/keymesh.ts", "projects/ai-work-flow.ts", "skills.json"].map((f) => <p key={f} className="py-1 text-[#d4d4d4]">M {f}</p>)}</div></aside>;
   if (activity === "extensions") return <aside className="h-full border-r border-[#3c3c3c] bg-[#252526]"><PanelTitle title="Extensions"/><div className="space-y-2 p-3 text-[12px]"><p>✓ TypeScript</p><p>✓ Tailwind CSS IntelliSense</p><p>✓ Docker</p><p>✓ Prisma</p></div></aside>;
-  return <aside className="h-full border-r border-[#3c3c3c] bg-[#252526]"><PanelTitle title="Explorer"/><div className="px-2 text-[12px]"><Folder name="PORTFOLIO" open={folders.portfolio} toggle={() => setFolders((f) => ({ ...f, portfolio: !f.portfolio }))}/>{folders.portfolio && (["about.tsx", "open-source.tsx", "skills.json", "education.md", "contact.tsx"] as FileKey[]).map((file) => <FileRow key={file} file={file} active={activeFile === file} openFile={openFile}/>)}<Folder name="PROJECTS" open={folders.projects} toggle={() => setFolders((f) => ({ ...f, projects: !f.projects }))}/>{folders.projects && (["projects/blackbox.ts", "projects/keymesh.ts", "projects/ai-work-flow.ts", "projects/crypt.ts", "projects/rate-limiter.ts", "projects/solana-notes.ts"] as FileKey[]).map((file) => <FileRow key={file} file={file} active={activeFile === file} openFile={openFile}/>)}</div></aside>;
+  return <aside className="h-full border-r border-[#3c3c3c] bg-[#252526]"><PanelTitle title="Explorer"/><div className="px-2 text-[12px]"><Folder name="PORTFOLIO" open={folders.portfolio} toggle={() => setFolders((f) => ({ ...f, portfolio: !f.portfolio }))}/>{folders.portfolio && (["about.tsx", "open-source.tsx", "skills.json", "education.md", "contact.tsx"] as FileKey[]).map((file) => <FileRow key={file} file={file} active={activeFile === file} openFile={openFile}/>)}<Folder name="PROJECTS" open={folders.projects} toggle={() => setFolders((f) => ({ ...f, projects: !f.projects }))}/>{folders.projects && (["projects/dejavu.ts", "projects/nonkernal.ts", "projects/blackbox.ts", "projects/keymesh.ts", "projects/ai-work-flow.ts", "projects/crypt.ts", "projects/rate-limiter.ts", "projects/solana-notes.ts", "projects/cryptowave.ts"] as FileKey[]).map((file) => <FileRow key={file} file={file} active={activeFile === file} openFile={openFile}/>)}</div></aside>;
 }
 
 function PanelTitle({ title }: { title: string }) { return <div className="h-9 px-4 py-2 text-[11px] uppercase tracking-wide text-[#bbbbbb]">{title}</div>; }

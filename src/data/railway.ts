@@ -47,7 +47,7 @@ export const stations: Station[] = [
     code: "04",
     target: "projects",
     color: "#f4c04f",
-    description: "Six full case studies with architecture and outcomes",
+    description: "Nine full case studies with architecture and outcomes",
   },
   {
     id: "open-source",
